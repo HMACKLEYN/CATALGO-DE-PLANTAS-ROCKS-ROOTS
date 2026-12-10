@@ -16,11 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 
-  <!-- ETIQUETAS OPEN GRAPH -->
+  <!-- ETIQUETAS OPEN GRAPH (Corregida ruta raw para vista previa en redes/WhatsApp) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Catálogo Materas de Cemento — Edición Navideña | Rocks & Roots">
   <meta property="og:description" content="Explora nuestra edición especial navideña de materas de cemento y diseño botánico.">
-  <meta property="og:image" content="https://github.com/HMACKLEYN/CATALGO-DE-PLANTAS-ROCKS-ROOTS/blob/main/BANNER.png">
+  <meta property="og:image" content="https://raw.githubusercontent.com/HMACKLEYN/CATALGO-DE-PLANTAS-ROCKS-ROOTS/main/BANNER.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   
@@ -36,16 +36,16 @@
       --color-fondo-4: #F4F0E6; 
       
       /* Header & Footer: Rojo Borgoña / Vino Tinto Profundo */
-      --bg-red-deep: #793237;        /* Rojo borgoña orgánico elegante */
+      --bg-red-deep: #793237;        
       --bg-red-header: rgba(121, 50, 55, 0.96); 
-      --borde-red: rgba(197, 160, 89, 0.35); /* Línea divisoria en oro viejo */
+      --borde-red: rgba(197, 160, 89, 0.35); 
       
       /* Acentos Botánicos y Orgánicos */
-      --brand-pine: #57695d;          /* Verde Pino Navideño */
+      --brand-pine: #57695d;          
       --brand-pine-hover: #1F3026;
-      --accent-gold: #e9dccb;        /* Oro Viejo / Dorado Robusto */
+      --accent-gold: #e9dccb;        
       --accent-gold-light: #DFCA9B;
-      --accent-terracota: #e9dccb;    /* Acento cálido orgánico */
+      --accent-terracota: #e9dccb;    
 
       /* Textos */
       --color-titulo-principal: #381012; 
@@ -57,6 +57,7 @@
       --color-social-icon: #e9dccb;        
     }
 
+    /* CORREGIDO: Selector universal (*) en lugar de (-) */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -85,7 +86,7 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* IMAGEN DE FONDO BOTÁNICA (Hojas con todo cálido) */
+    /* IMAGEN DE FONDO BOTÁNICA */
     body::before {
       content: "";
       position: fixed;
@@ -134,7 +135,7 @@
       height: 42px; 
       width: auto; 
       object-fit: contain; 
-      filter: brightness(0) invert(1); /* Convierte el logo a blanco si es necesario sobre rojo */
+      filter: brightness(0) invert(1);
     }
 
     .btn-cotizar {
@@ -190,6 +191,12 @@
       z-index: 110;
     }
 
+    .dropdown-content.show { display: block; }
+
+    @media (hover: hover) {
+      .nav-menu:hover .dropdown-content { display: block; }
+    }
+
     .dropdown-content a {
       color: #F9F7F2;
       padding: 12px 18px;
@@ -204,8 +211,6 @@
       background-color: rgba(197, 160, 89, 0.2);
       color: var(--accent-gold-light);
     }
-
-    .nav-menu:hover .dropdown-content { display: block; }
 
     /* ================= SECCIÓN CENTRAL: CATÁLOGO ================= */
     .catalog-section {
@@ -483,6 +488,10 @@
       letter-spacing: 0.5px;
       cursor: pointer;
       transition: background 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
     }
 
     .btn-submit:hover { background: #421113; }
@@ -513,7 +522,7 @@
       height: auto;
       object-fit: contain;
       display: block;
-      filter: brightness(0) invert(1); /* Aplica el logo en blanco para legibilidad sobre rojo */
+      filter: brightness(0) invert(1);
     }
 
     .social-links {
@@ -611,8 +620,9 @@
 
     <div class="header-right">
       <nav class="nav-menu">
-        <button class="menu-btn">ESTILOS <i class="fa-solid fa-chevron-down"></i></button>
-        <div class="dropdown-content">
+        <button class="menu-btn" id="menuToggle">ESTILOS <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="dropdown-content" id="dropdownMenu">
+          <!-- Nota: El índice empieza en 0 (0 = Portada, 1 = Página 2, etc.) -->
           <a href="#" onclick="goFastToPage(6); return false;">Gota</a>
           <a href="#" onclick="goFastToPage(9); return false;">Bong</a>
           <a href="#" onclick="goFastToPage(12); return false;">Pott</a>
@@ -658,11 +668,11 @@
         
         <div class="page">
           <img src="PAGINA2.jpg" alt="Página 2" class="zoomable">
-          <div class="index-link" style="top: 30%; left: 10%; width: 80%; height: 8%;" data-page="1" title="Ir a Línea Gota"></div>
-          <div class="index-link" style="top: 40%; left: 10%; width: 80%; height: 8%;" data-page="5" title="Ir a Materas Redondas"></div>
+          <div class="index-link" style="top: 30%; left: 10%; width: 80%; height: 8%;" data-page="6" title="Ir a Línea Gota"></div>
+          <div class="index-link" style="top: 40%; left: 10%; width: 80%; height: 8%;" data-page="31" title="Ir a Materas Redondas"></div>
         </div>
 
-<div class="page"><img src="PAGINA3.jpg" alt="Página 3" class="zoomable"></div>
+        <div class="page"><img src="PAGINA3.jpg" alt="Página 3" class="zoomable"></div>
         <div class="page"><img src="PAGINA4.jpg" alt="Página 4" class="zoomable"></div>
         <div class="page"><img src="PAGINA5.jpg" alt="Página 5" class="zoomable"></div>
         <div class="page"><img src="PAGINA6.jpg" alt="Página 6" class="zoomable"></div>
@@ -725,39 +735,37 @@
       <button class="btn" id="next">Siguiente ❯</button>
     </div>
 
-    <!-- BOTÓN DESTACADO AL CATÁLOGO DE PLANTAS -->
+    <!-- BOTÓN DESTACADO AL CATÁLOGO DE PLANTAS (URL ACTUALIZADA) -->
     <div class="plant-catalog-cta">
-      <a href="https://hmackleyn.github.io/CATALOGO-PLANTAS/" target="_blank" class="btn-plantas-destacado">
-        <i class="fa-solid fa-seedling"></i> Gracias por ver!
+      <a href="https://hmackleyn.github.io/CATALOGOR-R-2026/" target="_blank" class="btn-plantas-destacado">
+        <i class="fa-solid fa-seedling"></i> Para ver nuestro catálogo de plantas da clic aquí
       </a>
     </div>
 
   </main>
 
-  <!-- MODAL DE COTIZACIÓN -->
+  <!-- MODAL DE COTIZACIÓN (CONECTADO DIRECTO A WHATSAPP) -->
   <div class="modal-overlay" id="cotizarModal">
     <div class="modal-content">
       <span class="modal-close" id="closeModal">&times;</span>
       <h3 style="margin-bottom: 15px; color: var(--bg-red-deep); text-align: center; font-weight: 700;">Solicitar Cotización Navideña</h3>
       
-      <form action="https://formspree.io/f/TU_FORM_ID" method="POST">
+      <form id="whatsappQuoteForm">
         <div class="form-group">
           <label>Nombre Completo</label>
-          <input type="text" name="nombre" required placeholder="Tu nombre">
+          <input type="text" id="quoteNombre" required placeholder="Tu nombre">
         </div>
         <div class="form-group">
           <label>Correo Electrónico</label>
-          <input type="email" name="email" required placeholder="tu@correo.com">
-        </div>
-        <div class="form-group">
-          <label>Teléfono / WhatsApp</label>
-          <input type="tel" name="telefono" placeholder="3107579449">
+          <input type="email" id="quoteEmail" placeholder="tu@correo.com">
         </div>
         <div class="form-group">
           <label>Detalles de tu Solicitud</label>
-          <textarea name="mensaje" rows="3" required placeholder="Indícanos qué referencias o cantidades te interesan..."></textarea>
+          <textarea id="quoteMensaje" rows="3" required placeholder="Indícanos qué referencias o cantidades te interesan..."></textarea>
         </div>
-        <button type="submit" class="btn-submit">ENVIAR COTIZACIÓN</button>
+        <button type="submit" class="btn-submit">
+          <i class="fa-brands fa-whatsapp"></i> ENVIAR COTIZACIÓN POR WHATSAPP
+        </button>
       </form>
     </div>
   </div>
@@ -830,6 +838,20 @@
         });
       });
 
+      // Menú desplegable compatible con clic/toque en móvil
+      const menuToggle = document.getElementById('menuToggle');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('show');
+      });
+
+      window.addEventListener('click', () => {
+        dropdownMenu.classList.remove('show');
+      });
+
+      // Doble clic / doble toque para abrir imagen completa
       let lastTap = 0;
 
       function openImageInNewTab(imgSrc) {
@@ -855,6 +877,7 @@
         }
       });
 
+      // Control del Modal de Cotización
       const modal = document.getElementById('cotizarModal');
       document.getElementById('openModal').addEventListener('click', (e) => {
         e.preventDefault();
@@ -866,10 +889,28 @@
       window.addEventListener('click', (e) => {
         if (e.target === modal) modal.style.display = 'none';
       });
+
+      // Envío directo de cotización a WhatsApp
+      document.getElementById('whatsappQuoteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('quoteNombre').value.trim();
+        const email = document.getElementById('quoteEmail').value.trim();
+        const mensaje = document.getElementById('quoteMensaje').value.trim();
+
+        let textoWhatsApp = `Hola Rocks & Roots! 👋 Quisiera solicitar una cotización del Catálogo Navideño:\n\n`;
+        textoWhatsApp += `*Nombre:* ${nombre}\n`;
+        if (email) textoWhatsApp += `*Correo:* ${email}\n`;
+        textoWhatsApp += `*Detalle:* ${mensaje}`;
+
+        const url = `https://wa.me/573107579449?text=${encodeURIComponent(textoWhatsApp)}`;
+        window.open(url, '_blank');
+        modal.style.display = 'none';
+      });
     });
 
     function goFastToPage(targetPageZeroBased) {
       if (!pageFlip) return;
+      document.getElementById('dropdownMenu').classList.remove('show');
       
       const currentPage = pageFlip.getCurrentPageIndex();
       const diff = Math.abs(targetPageZeroBased - currentPage);
@@ -895,4 +936,3 @@
   </script>
 </body>
 </html>
-
